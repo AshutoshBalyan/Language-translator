@@ -6,26 +6,23 @@
     <title>LingoSphere AI — Intelligent Real-time Language Translator</title>
     <meta name="description" content="Translate text between 35+ languages instantly with voice dictation, speech synthesis, language auto-detection, and AI precision.">
     <meta name="theme-color" content="#0d1117">
-    
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+   
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Custom Stylesheet -->
+ 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <!-- Background Animated Glow Spheres -->
+
     <div class="ambient-bg" aria-hidden="true">
         <div class="glow-orb orb-1"></div>
         <div class="glow-orb orb-2"></div>
         <div class="glow-orb orb-3"></div>
     </div>
 
-    <!-- Main Application Wrapper -->
     <div class="app-container">
-        <!-- Navigation Header -->
+    
         <header class="app-header">
             <div class="brand">
                 <div class="logo-icon">
@@ -45,7 +42,7 @@
             </div>
 
             <div class="header-controls">
-                <!-- Translation Mode Toggle (Live / Manual) -->
+        
                 <div class="toggle-control" title="Translate automatically as you type">
                     <label class="switch-label" for="live-mode-toggle">
                         <span class="switch-text">Instant Translate</span>
@@ -56,7 +53,6 @@
                     </label>
                 </div>
 
-                <!-- History Toggle Button -->
                 <button id="history-toggle-btn" class="icon-btn" title="View Translation History" aria-label="Translation History">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -65,9 +61,8 @@
                     </svg>
                 </button>
 
-                <!-- Theme Toggle Button -->
                 <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark/Light Mode">
-                    <!-- Sun Icon (Dark Mode active) -->
+        
                     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4"></circle>
                         <path d="M12 2v2"></path>
@@ -79,7 +74,7 @@
                         <path d="m6.34 17.66-1.41 1.41"></path>
                         <path d="m19.07 4.93-1.41 1.41"></path>
                     </svg>
-                    <!-- Moon Icon (Light Mode active) -->
+                  
                     <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                     </svg>
@@ -87,11 +82,9 @@
             </div>
         </header>
 
-        <!-- Translation Main Workspace -->
         <main class="translator-workspace">
-            <!-- Source Card -->
             <section class="card translator-card source-card" id="source-section">
-                <!-- Card Header with Language Selector -->
+
                 <div class="card-header">
                     <div class="lang-selector-group">
                         <span class="card-label">Translate From:</span>
@@ -106,7 +99,6 @@
                         </div>
                     </div>
 
-                    <!-- Quick Language Pills -->
                     <div class="quick-pills" id="source-quick-pills" role="toolbar" aria-label="Quick Source Languages">
                         <button type="button" class="pill active" data-lang="auto">Auto Detect</button>
                         <button type="button" class="pill" data-lang="en">English</button>
@@ -115,7 +107,6 @@
                     </div>
                 </div>
 
-                <!-- Input Area -->
                 <div class="card-body">
                     <textarea 
                         id="source-textarea" 
@@ -126,17 +117,14 @@
                         rows="7"
                     ></textarea>
 
-                    <!-- Voice Dictation Active Waveform (Hidden by default) -->
                     <div id="dictation-indicator" class="dictation-bar hidden">
                         <span class="pulsing-dot"></span>
                         <span class="dictation-label">Listening... Speak now into your microphone</span>
                     </div>
                 </div>
 
-                <!-- Card Footer Controls -->
                 <div class="card-footer">
                     <div class="footer-actions-left">
-                        <!-- Voice Dictation Button -->
                         <button id="mic-btn" class="tool-btn" title="Voice Input (Speech to Text)" aria-label="Speak into microphone">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
@@ -146,7 +134,6 @@
                             <span>Speak</span>
                         </button>
 
-                        <!-- Listen Source Audio (TTS) -->
                         <button id="speak-source-btn" class="tool-btn" title="Listen to Source Audio" aria-label="Listen to source text">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -156,7 +143,6 @@
                             <span>Listen</span>
                         </button>
 
-                        <!-- Paste Button -->
                         <button id="paste-btn" class="tool-btn" title="Paste from clipboard" aria-label="Paste text">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
@@ -164,7 +150,6 @@
                             </svg>
                         </button>
 
-                        <!-- Clear Button -->
                         <button id="clear-btn" class="tool-btn danger" title="Clear text (Esc)" aria-label="Clear text">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="18" x2="6" y1="6" y2="18"></line>
@@ -180,7 +165,6 @@
                 </div>
             </section>
 
-            <!-- Center Controls: Swap & Translate Trigger -->
             <div class="center-controls">
                 <button id="swap-lang-btn" class="swap-btn" title="Swap Languages (Alt + S)" aria-label="Swap Languages">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -201,9 +185,7 @@
                 </button>
             </div>
 
-            <!-- Target Card -->
             <section class="card translator-card target-card" id="target-section">
-                <!-- Card Header with Language Selector -->
                 <div class="card-header">
                     <div class="lang-selector-group">
                         <span class="card-label">Translate To:</span>
@@ -220,7 +202,6 @@
                         </div>
                     </div>
 
-                    <!-- Quick Language Pills -->
                     <div class="quick-pills" id="target-quick-pills" role="toolbar" aria-label="Quick Target Languages">
                         <button type="button" class="pill active" data-lang="es">Spanish</button>
                         <button type="button" class="pill" data-lang="fr">French</button>
@@ -229,9 +210,7 @@
                     </div>
                 </div>
 
-                <!-- Output Area -->
                 <div class="card-body">
-                    <!-- Shimmer Loader overlay when translating -->
                     <div id="target-shimmer" class="shimmer-overlay hidden">
                         <div class="shimmer-line line-1"></div>
                         <div class="shimmer-line line-2"></div>
@@ -247,10 +226,8 @@
                     ></textarea>
                 </div>
 
-                <!-- Card Footer Controls -->
                 <div class="card-footer">
                     <div class="footer-actions-left">
-                        <!-- Listen Target Audio (TTS) -->
                         <button id="speak-target-btn" class="tool-btn" title="Listen to Translation" aria-label="Listen to translated speech">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -260,7 +237,6 @@
                             <span>Listen</span>
                         </button>
 
-                        <!-- Copy to Clipboard Button -->
                         <button id="copy-btn" class="tool-btn highlight" title="Copy Translation" aria-label="Copy translated text to clipboard">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
@@ -269,7 +245,6 @@
                             <span id="copy-btn-text">Copy</span>
                         </button>
 
-                        <!-- Share / Download text -->
                         <button id="download-btn" class="tool-btn" title="Download translation as .txt" aria-label="Download translation text">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -292,7 +267,6 @@
             </section>
         </main>
 
-        <!-- Interactive Sample Starter Prompts Section -->
         <section class="sample-prompts-section">
             <div class="section-title">
                 <h3>Try Common Phrases</h3>
@@ -318,7 +292,6 @@
             </div>
         </section>
 
-        <!-- Feature Capabilities Showcase Grid -->
         <section class="features-showcase">
             <div class="feature-item">
                 <div class="feat-icon">🌐</div>
@@ -342,14 +315,12 @@
             </div>
         </section>
 
-        <!-- Footer -->
         <footer class="app-footer">
             <p>Built with <strong>HTML5</strong>, <strong>Vanilla CSS</strong>, and <strong>Python (Flask)</strong></p>
             <p class="copyright">LingoSphere AI — Empowering seamless cross-lingual communication</p>
         </footer>
     </div>
 
-    <!-- Translation History Drawer / Modal -->
     <aside id="history-drawer" class="history-drawer" aria-label="Translation History" aria-hidden="true">
         <div class="drawer-header">
             <div class="drawer-title">
@@ -367,7 +338,6 @@
             </div>
         </div>
         <div class="drawer-content" id="history-items-container">
-            <!-- Dynamic history cards inserted here by JS -->
             <div class="history-empty" id="history-empty-placeholder">
                 <p>No recent translations yet.</p>
                 <span>Translate any text to see it saved here automatically.</span>
@@ -377,10 +347,8 @@
 
     <div id="drawer-overlay" class="drawer-overlay hidden"></div>
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <!-- Application JavaScript Logic -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
